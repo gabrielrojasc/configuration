@@ -1,8 +1,8 @@
 diff --git a/home/.t3/userdata/settings.json b/home/.t3/userdata/settings.json
-index 06030001a0d1b2421223c5f48aae0b3cce445530..6ad3b4dc0929e0c85cba565955f59837a9d026c0 100644
+index 94d171c903f915525b5d38cd30148a38756e2ae5..2816c12002ceb1f6c0dc8f9d5089dd9aac73031a 100644
 --- a/home/.t3/userdata/settings.json
 +++ b/home/.t3/userdata/settings.json
-@@ -44,5 +44,17 @@
+@@ -50,5 +50,27 @@
      ]
    },
    "branchNamePrefix": "",
@@ -17,6 +17,16 @@ index 06030001a0d1b2421223c5f48aae0b3cce445530..6ad3b4dc0929e0c85cba565955f59837
 +        "authMethod": "oauth-business",
 +        "gcpLocation": "global",
 +        "gcpProject": "antigravity-poc-515318"
++      }
++    },
++    "acpRegistry_auggie_cli": {
++      "driver": "acpRegistry",
++      "displayName": "Auggie CLI",
++      "enabled": false,
++      "config": {
++        "agentId": "auggie",
++        "distribution": "auto",
++        "registryIconUrl": "https://cdn.agentclientprotocol.com/registry/v1/latest/auggie.svg"
 +      }
 +    }
 +  }

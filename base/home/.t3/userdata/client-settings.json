@@ -3,6 +3,7 @@
   "inAppNotificationsEnabled": false,
   "diffColorScheme": "red-green",
   "chatWidth": "comfortable",
+  "htmlPreviewWidth": "chat",
   "effortDisplay": "label",
   "loadBalancingEnabled": false,
   "loadBalancingWeights": {},
@@ -41,6 +42,7 @@
   "fontFamilySans": "",
   "fontFamilyTerminal": "",
   "fontSmoothing": true,
+  "githubStarPromptDismissed": true,
   "persistComposerContextStrip": false,
   "favorites": [
     {
@@ -58,6 +60,7 @@
   "composerRichTextEnabled": true,
   "sendShortcut": "enter",
   "followUpBehavior": "steer",
+  "sideThreadOpenTarget": "panel",
   "proactivePanelsEnabled": false,
   "showSkillsInSlashMenu": true,
   "boringSidebarEnabled": false,
@@ -66,7 +69,11 @@
   "screenReaderAnnouncements": "status",
   "screenReaderWindowTitle": false,
   "threadDetailsUsageEnabled": false,
-  "threadDetailsItems": {},
+  "threadDetailsItems": {
+    "context": true
+  },
+  "threadDetailsOrder": [],
+  "sidebarRowLayout": {},
   "sidebarWorkingShelfEnabled": true,
   "sidebarProjectGroupingMode": "repository",
   "sidebarProjectGroupingOverrides": {},

@@ -15,6 +15,10 @@
     {
       "provider": "codex",
       "model": "gpt-6.2-astra"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
     }
   ],
   "defaultModelSelection": {
@@ -23,11 +27,13 @@
     "options": [
       {
         "id": "effort",
-        "value": "high"
+        "value": "xhigh"
       }
     ]
   },
   "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "githubStarPromptDismissed": true,
   "sidebarAutoSettleAfterDays": null,
   "compactIdleThreads": true,
   "idleCompaction": "beforeCacheExpires",
