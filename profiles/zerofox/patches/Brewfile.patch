@@ -1,5 +1,5 @@
 diff --git a/Brewfile b/Brewfile
-index d43e7ef1b2c831366945b417a02a1c8b217951e9..57343b0203058fe2157aa0a58f8a46da401aa171 100644
+index d43e7ef1b2c831366945b417a02a1c8b217951e9..a32538c2d6c015e4fad8ad26adf1107cd26421ff 100644
 --- a/Brewfile
 +++ b/Brewfile
 @@ -1,4 +1,9 @@
@@ -181,7 +181,7 @@ index d43e7ef1b2c831366945b417a02a1c8b217951e9..57343b0203058fe2157aa0a58f8a46da
 +go "github.com/boumenot/gocover-cobertura"
 +go "github.com/wadey/gocovmerge"
 +go "golang.org/x/tools/cmd/goimports"
-+go "github.com/golangci/golangci-lint/cmd/golangci-lint"
++go "github.com/golangci/golangci-lint/v2/cmd/golangci-lint"
 +go "github.com/fatih/gomodifytags"
 +go "github.com/haya14busa/goplay/cmd/goplay"
  go "golang.org/x/tools/gopls"
