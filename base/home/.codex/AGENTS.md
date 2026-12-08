@@ -46,7 +46,8 @@ I'm Gabriel.
 - Use the repository's scripts, locked dependencies, environment managers, and CI commands, not global installs.
 - Make searches and service queries narrow, with specific terms, filters, and limits, so results hold only what the task needs.
 - Treat "not found" or "empty" as evidence only from a command that would have shown its errors and covered the full scope. A search behind `2>/dev/null`, a sandbox, or a result limit proves nothing missing.
-- Use playwright-cli in my browser through the playwright extension for browser work.
+- Use playwright-cli in my browser through the playwright extension for browser work. Keep its tab in the background, and never focus it or change my active tab. When you're done, close its tab group with `detach --close-tabs`, unless it holds something for me, and then tell me what.
+- A background tab gets no animation frames, and Playwright's mouse and keyboard input can fail to reach it, so check that each action took effect. If one timed out or had no effect, redo it through `run-code` instead of handing it to me. Fire the DOM events it would have produced with `locator.dispatchEvent`, which also reaches hidden elements, or `goto` the URL a link leads to.
 - Use cua-driver to drive Mac apps. When the Mac is locked, use Codex Computer Use instead.
 
 ## External services
