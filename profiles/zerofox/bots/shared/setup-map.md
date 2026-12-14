@@ -162,7 +162,7 @@ Profiles: `personal` and `zerofox`. Selected by `DOTFILES_PROFILE` in the repo's
 - Coding: impeccable / frontend-design / emil-design-eng for UI; stdlib first; no code comments except public API or external constraints.
 - Testing: end-to-end tests by default, with an inspectable artifact and reproduce command.
 - Tracker: Linear; to-spec and to-tickets rules (section 4); repos under `~/git/<repo>/`; git-workspace worktrees.
-- Multi-agent: rung agents `proven`, `unproven`, `unruly`, `consequential` (~/.claude/agents/*.md, ~/.codex/agents/*.toml); other provider via T3 `delegate_task`; every brief has a done check.
+- See [Multi-agent work](https://github.com/gabrielrojasc/configuration/blob/master/base/home/.codex/AGENTS.md#multi-agent-work) for when to delegate, which defaults apply, and how to check the result.
 
 Zerofox patch: "I work across ZeroFox repos."; GitHub searches scoped to `org:riskive`; Grafana MCP for observability; unblocked-context-research before searching PRs, Slack, Linear, docs one by one; Linear defaults to the EP team.
 Personal patch: AWS via `--profile runmyday-agent`, ask before using `runmyday` (admin).

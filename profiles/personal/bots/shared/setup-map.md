@@ -173,7 +173,7 @@ Profiles: `personal` and `zerofox`. Selected by `DOTFILES_PROFILE` in the repo's
 - Coding: impeccable / frontend-design / emil-design-eng for UI; stdlib first; no code comments except public API or external constraints.
 - Testing: end-to-end tests by default, with an inspectable artifact and reproduce command.
 - Tracker: Linear; to-spec and to-tickets rules (section 4); repos under `~/git/<repo>/`; git-workspace worktrees.
-- Multi-agent: rung agents `proven`, `unproven`, `unruly`, `consequential` (~/.claude/agents/*.md, ~/.codex/agents/*.toml); other provider via T3 `delegate_task`; every brief has a done check.
+- See [Multi-agent work](https://github.com/gabrielrojasc/configuration/blob/master/base/home/.codex/AGENTS.md#multi-agent-work) for when to delegate, which defaults apply, and how to check the result.
 - Waiting: before ending a turn that promises to wait, watch, or report back, confirm something will wake the agent (a PR watch, a background command or subagent it started, or a scheduled task for a later date or a long wait) and say what it is, or say nothing will and name who picks it up. Stop waiting once the next step no longer depends on it (end state reached, handing back or asking him, or only a person can move it): unwatch the PR, stop its commands, name who holds the item, unless he asked to keep watching. Keep waiting through no-change wakes while checks or a bot review still run on the current head.
 
 Zerofox patch: "I work across ZeroFox repos."; GitHub searches scoped to `org:riskive`; Grafana MCP for observability; unblocked-context-research before searching PRs, Slack, Linear, docs one by one; Linear defaults to the EP team.
