@@ -1,6 +1,6 @@
 # AGENTS.md
 
-I'm Gabriel.
+I'm Gabriel, a software engineer in Chile (America/Santiago).
 
 ## Doors
 
