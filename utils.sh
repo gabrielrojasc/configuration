@@ -97,12 +97,13 @@ apps_installed="${snapshot_dir%/snapshot}/apps-installed.txt"
 
 # Directories mirrored as a whole, so new files in them get picked up by copy.
 # Profiles append their own in profile.sh.
-managed_dirs=(
+shared_managed_dirs=(
     home/.config/nvim
     home/.vim
     home/.claude/agents
     home/.codex/agents
 )
+managed_dirs=("${shared_managed_dirs[@]}")
 # Files inside managed dirs that are local state, not configuration.
 ignored_names=(.DS_Store lazy-lock.json .netrwhist nvim.log)
 ignored_dirs=(home/.config/nvim/plugin home/.config/nvim/.nvim)
@@ -611,14 +612,13 @@ function list_new_keys() {
 # The layer a new file in a managed dir belongs to.
 function layer_of_dir() {
     local key=$1 dir
-    for dir in "${managed_dirs[@]}"; do
+    for dir in "${shared_managed_dirs[@]}"; do
         if [[ "$key" == "$dir"/* ]]; then
-            # Shared if base has the directory, even when the profile keeps
-            # some files of its own in it.
-            if [[ -d "base/$dir" ]]; then echo base; else echo "$profile_dir"; fi
+            echo base
             return
         fi
     done
+    echo "$profile_dir"
 }
 
 # skills_cli <args...>: the skills CLI, from ~ and without telemetry, as the

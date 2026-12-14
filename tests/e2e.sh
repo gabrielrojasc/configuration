@@ -178,13 +178,17 @@ alias e2e-shared='true'/" "$home/.zsh_aliases" && rm "$home/.zsh_aliases.bak"
     # A new file in a shared directory: n keeps it in the profile, y puts it in base.
     fresh "$profile"
     in_repo ./install.sh --only files --apply >/dev/null
-    echo "# e2e agent" >"$home/.claude/agents/e2e-n.md"
-    printf 'n\n' | in_repo ./copy.sh --only files >/dev/null
-    check "new shared-dir file answered n goes to the profile" test -f "$repo/profiles/$profile/home/.claude/agents/e2e-n.md"
-    echo "# e2e agent" >"$home/.claude/agents/e2e-y.md"
-    printf 'y\n' | in_repo ./copy.sh --only files >/dev/null
-    check "new shared-dir file answered y goes to base" test -f "$repo/base/home/.claude/agents/e2e-y.md"
-    check "a y file gets no patch" test ! -e "$repo/profiles/$profile/patches/home/.claude/agents/e2e-y.md.patch"
+    for agent in .claude/agents/e2e.md .codex/agents/e2e.toml; do
+        mkdir -p "$home/${agent%/*}"
+        echo "# e2e agent" >"$home/$agent"
+        printf 'n\n' | in_repo ./copy.sh --only files >/dev/null
+        check "$agent answered n goes to the profile" test -f "$repo/profiles/$profile/home/$agent"
+        shared="${agent%/*}/shared.${agent##*.}"
+        echo "# shared agent" >"$home/$shared"
+        printf 'y\n' | in_repo ./copy.sh --only files >/dev/null
+        check "$shared answered y goes to base" test -f "$repo/base/home/$shared"
+        check "$shared gets no patch" test ! -e "$repo/profiles/$profile/patches/home/$shared.patch"
+    done
     echo
 done
 
