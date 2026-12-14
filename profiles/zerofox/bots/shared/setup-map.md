@@ -14,12 +14,12 @@ configuration: 7b8ec9a6225c2c715aece305760693589dc69c67 2026-11-03T09:48:55-03:0
 Each lives in skills/<name>/ with SKILL.md and agents/openai.yaml. Triggers
 are the quoted `description` lines.
 
-- babysit-pr: "Use when asked to babysit a GitHub PR." Runs unattended in rounds (fresh subagent each round): review feedback via gh-review-comments, fixes CI failures the PR causes, rebases when behind, pushes once per round. Ends Merge-ready, Waiting on people, or Blocked. Never merges.
+- babysit-pr: "Use when asked to babysit a GitHub PR." Runs unattended in rounds (fresh subagent each round): review feedback via gh-review-comments, fixes every failed check on the PR, including failures on the base, rebases when behind, pushes once per round. Ends Merge-ready, Waiting on people, or Blocked. Never merges.
 - chief-of-staff: "Use when asked for chief-of-staff updates in T3." Reads his other unsettled T3 threads, ranks what needs him (work by prod impact, Linear project, deadline, effort; personal separately), renders a glance page, tables `RV <repo>#<n>` review threads. On request: tidy threads, Slack follow-ups. Acts on a thread only when asked.
 - computer-use: "Use when a task needs a signed-in site or a Mac app." T3 preview tools cover public sites; this covers his signed-in browser and native apps.
-- cross-review: "Use when asked to cross-review and fix a change." Runs review-revise with the other provider (Claude vs Codex) as sole reviewer via T3 `delegate_task`; 3 rounds (5 for auth, secrets, data deletion, concurrency). Findings use Conventional Comments labels and IDs; ends with a `Cross-reviewed: ... Verdict: ...` line. Fix rule: a finding about another path, a rare case, or a small cost is a nitpick whatever its label, unless its harm is severe.
+- cross-review: "Use when asked to cross-review and fix a change." Runs `review-revise` with the other provider as sole reviewer via T3 `delegate_task`. The budget is 3 rounds, or 5 for authentication, authorization, secrets, data deletion or concurrency. Findings use Conventional Comments labels and IDs. The `Cross-review` line records the verdict. A finding about another path, a rare case, or a small cost is a nitpick unless its harm is severe.
 - developer-documentation-style: "Use when working on developer docs." Applies the live Google Developer Documentation Style Guide after repo conventions.
-- full-stop: "Use when told 'full stop'." Unattended run from current state to a mergeable PR (see section 3).
+- full-stop: "Use when told 'full stop'." Runs unattended until the PR is **Ready to ship** or the work is blocked (see section 3).
 - gh-review-comments: "Use when addressing PR review feedback." Classifies feedback, fixes what holds up, replies to every thread, raises only judgment calls. Has fetch scripts.
 - git-workspace: "Use when Git repos need cloning, sync, task setup, or cleanup." Bare-container repo layout with one worktree per task (scripts: add-repo, create/remove-task-worktree, sync, list).
 - linear-gh-linking: "Use when starting Linear work or linking its PRs." Picks Linear issue IDs and relationship semantics for branches and PRs.
@@ -105,25 +105,28 @@ Zerofox patch removals: apple-design, linear-gh-linking, linear-work-breakdown. 
 
 ## 3. full-stop, end to end
 
-Trigger: he says "full stop", meaning he won't watch the thread. Only mentioning the phrase (asking what it means) does not trigger it.
+When Gabriel says "full stop", he wants the thread to work unattended. A question about the phrase does not trigger the skill. The [full-stop skill](https://github.com/gabrielrojasc/skills/blob/main/skills/full-stop/SKILL.md) names the reviewers and sets their effort.
 
-0. Confirm the Linear issue for the required `ref:` footer; ask now if there is none.
-1. Finish the agreed change and commit it.
-2. Prove it with the end-to-end check from the Testing rules; keep the artifact. No one-way doors for the proof; ask if nothing runnable proves it.
-3. Review with `cross-review`, leaving its push to step 4. If findings stay open, hand off as Blocked with its report.
-4. Push. If `gh pr list --head <branch>` shows no PR, file one with the `pr` skill: Summary opens with one sentence on the problem in his words, plus how it was proved and the cross-review verdict line.
-5. Run `babysit-pr` until it reports an end state.
-6. If babysitting changed behavior after the last proof or review and cross-review has a round left: prove again, run babysit-pr's merge-queue check, one scoped cross-review round, update the verdict, push, back to step 5. Budget spent: verdict `incomplete`, hand off.
+Confirm the Linear issue for the `ref:` footer before starting. Ask Gabriel if there is none.
 
-Asks only when it can't prove the change, the goal is ambiguous in a way that changes the result, or the next step is a one-way door.
-Stays with Gabriel: merging, enabling auto-merge, adding to a merge queue.
-Handoff: babysit-pr end state (or Blocked before step 5), PR link, head and base SHAs, proof and artifact, verdict line, follow-ups, each decision made for him.
+1. Finish and commit the agreed change.
+2. Prove it end to end and keep the artifact. Ask if the proof requires a one-way door.
+3. Run `cross-review`. If it stops with open findings, hand off as Blocked with its report.
+4. Check the merge queue if a PR exists, then push. If there is no PR, open one with the `pr` skill. Include the problem in Gabriel's words, the proof, and the cross-review verdict.
+5. Run `babysit-pr` until it reports an end state. Hand off if Blocked.
+6. Repeat the proof if it failed or behavior changed since the last proof. If the proof fails, skip to step 8.
+7. Unless the lead reviewer already returned `READY` for this head in this run, two reviewers assess the PR independently in parallel. They check whether the change can merge and, where applicable, deploy, apart from pending approvals. The lead weighs both reviews or accounts for a failed second review. If the lead fails, hand off as Blocked. Otherwise record the lead's `READY` or `NOT READY` verdict under **Ready to ship** in the PR description with the lead model, head SHA, and base SHA.
+8. Hand off when this run has a `READY` verdict for the current head and the `babysit-pr` end state still holds. Otherwise check the merge queue, fix blockers or gather missing evidence, push any commits, and return to step 5. Hand off as Blocked if the loop stalls.
+
+Report the end state or blocker, PR link, head and base SHAs, proof and artifact, both verdicts when available, follow-ups, and decisions made for Gabriel.
+
+Ask Gabriel if the change cannot be proved, ambiguity affects the result, or a one-way door needs his approval. Gabriel decides whether to merge, enable auto-merge, queue the PR, or deploy.
 
 ## 4. His two work flows
 
 Small change
 1. Talk it through and iterate on the approach in T3 Code.
-2. Say "full stop"; the agent takes it to a merge-ready PR.
+2. Say "full stop" to get a **Ready to ship** verdict or a blocker report.
 
 Bigger work
 1. `/grill-with-docs`: interview to sharpen the plan, writing ADRs and glossary.

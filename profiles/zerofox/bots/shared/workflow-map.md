@@ -105,8 +105,8 @@ checks them before relaying
 #### T3 Code
 
 - **Claude and Codex threads**: Do the real work under `~/.codex/AGENTS.md`:
-  code, repos, reviews, docs. Full stop runs its own proof, cross-review and
-  babysitting. Gabriel also opens and drives threads here himself.
+  code, repos, reviews, docs. Full stop handles proof, cross-review, PR
+  checks and the **Ready to ship** review. Gabriel also drives threads here.
 - **Version Grok Bots in configuration**: The thread that snapshots bot changes
   into the configuration repo. ↑ His y, n or q per change, and a separate yes to
   commit and push
@@ -270,31 +270,32 @@ Codex threads, GitHub, Linear, Deploys.
    - Gate: No one-way doors for the proof; asks if nothing runnable proves it.
 5. **Cross-reviewed**
    - Who: Thread and the other provider
-   - How: Claude and Codex review each other's work for 3 rounds, 5 for auth,
-     secrets, data deletion or concurrency. Open findings end the run as
-     Blocked.
+   - How: The other provider reviews the change. If `cross-review` stops with
+     open findings, the thread hands off as Blocked with the report.
 6. **Pushed and PR opened**
    - Who: Thread
    - How: Pushes its own branch and files a ready-for-review PR with the pr
      skill: problem in his words, how it was proved, the cross-review verdict.
    - Gate: Alone, two-way doors.
-7. **Babysat**
+7. **PR checks and feedback**
    - Who: Thread
-   - How: babysit-pr in rounds: answers review comments, fixes CI it caused,
-     rebases when behind, pushes once per round. Ends Merge-ready, Waiting on
-     people or Blocked. Never merges.
-8. **Handed off**
+   - How: `babysit-pr` handles feedback and failed checks. If Blocked, the
+     thread hands off. Otherwise it repeats any failed or outdated proof.
+8. **Ready to ship**
+   - Who: Two reviewers in parallel
+   - How: The lead weighs both reviews and records the verdict on the PR.
+     The thread [resolves blockers and repeats checks](#full-stop-step-by-step)
+     until the current head is ready or the run is blocked.
+9. **Handed off**
    - Who: Thread, T3 Tots, owning bot
-   - Back to him: End state, PR link, head and base commits, proof and artifact,
-     verdict line, follow-ups, every decision made for him.
+   - Back to him: End state or blocker, PR link, head and base commits, proof
+     and artifact, both verdicts when available, follow-ups and decisions.
    - Chat: The owning bot's chat
-9. **Merge and deploy**
-   - Who: Claude or Codex in T3 Code, with him
-   - How: Full stop stops at merge-ready. After that, the thread handles merging
-     under AGENTS.md and comes back to T3 Tots with questions.
-   - Gate: Deploys are one-way doors. In the Executive Protection API repo,
-     queuing a merge also deploys.
-10. **Done signal**
+10. **Merge and deploy**
+    - Who: Gabriel, with Claude or Codex in T3 Code
+    - Gate: Gabriel must approve each action. In the Executive Protection API
+      repo, queuing a merge also deploys.
+11. **Done signal**
     - Who: T3 Tots, owning bot
     - How: The linked Linear issue reaches Done, Canceled or Duplicate, or the
       PR deploys; the Settling flow takes over.
@@ -492,7 +493,7 @@ Unsettled-threads ledger, GitHub, Deploys.
 | Temp files, caches, `~/tmp/specs/`, local services they started | Not theirs | Alone |
 | COMMENT review on a PR he asked to review | Not theirs (Decided: follow AGENTS.md. T3 Tots' description still says no review posts without his yes, a change still to make) | Alone |
 | APPROVE or REQUEST_CHANGES review | His yes (relayed to the thread) | His yes |
-| Merge, auto-merge, merge queue | Never | His yes (left to Claude and Codex under AGENTS.md, which doesn't name merging; full stop stops at merge-ready) |
+| Merge, auto-merge, merge queue | Never | His yes, even with a **Ready to ship** verdict |
 | Deploys, prod, any shared environment or data store, QA and staging included | Never | His yes |
 | Messages that speak for him | Draft only (he presses send) | His yes (sends only when he tells it to in the thread; otherwise drafts only) |
 | Commitments, disrupting others, discarding others' work | Not theirs | His yes |
@@ -551,34 +552,39 @@ repo, my configuration repo and a read-only study of my threads.
 
 ### full stop, step by step
 
-- **Trigger**: I say 'full stop', meaning I won't watch the thread. Usually
-  after iterating on the approach, or as `<ticket> full stop`.
-- **0. Confirm the Linear issue**: Needed for the `ref:` footer. If there is
-  none, it asks now, before going unattended.
-- **1. Finish and commit**: The agreed change, committed with signed
-  Conventional Commits in the task worktree.
-- **2. Prove it**: The end-to-end check from the Testing rules, keeping the
-  artifact. No one-way doors for the proof; it asks if nothing runnable proves
-  it.
-- **3. Its own review and the cross-review**: Runs `cross-review`: the other
-  provider (Claude against Codex) is the sole reviewer, 3 rounds, 5 for auth,
-  secrets, data deletion or concurrency, ending in a `Cross-reviewed: ...
-  Verdict: ...` line. Open findings end the run as Blocked with the report.
-- **4. Push and open the PR**: Pushes its branch. If `gh pr list --head
-  <branch>` shows no PR, files one with the `pr` skill: the Summary opens with
-  one sentence on the problem in my words, plus how it was proved and the
-  verdict line.
-- **5. Babysit**: `babysit-pr` until an end state: Merge-ready, Waiting on
-  people or Blocked. It answers review comments, fixes CI it caused, rebases
-  when behind, and never merges.
-- **6. Re-prove if babysitting changed behavior**: If a cross-review round is
-  left: prove again, check the merge queue, one scoped cross-review round,
-  update the verdict, push, back to step 5. Budget spent: verdict `incomplete`,
-  hand off.
-- **Stops at merge-ready**: Hands off the end state, PR link, head and base
-  commits, proof and artifact, verdict line, follow-ups and each decision it
-  made for me. Merging, auto-merge and the merge queue are not part of full
-  stop.
+I say "full stop" when I want the thread to work unattended. The
+[full-stop skill](https://github.com/gabrielrojasc/skills/blob/main/skills/full-stop/SKILL.md)
+names the reviewers and sets their effort.
+
+Confirm the Linear issue for the `ref:` footer before starting. Ask me if
+there is none.
+
+1. Finish and commit the agreed change.
+2. Prove it end to end and keep the artifact. Ask me before any one-way door.
+3. Run `cross-review` with the other provider. If it stops with open findings,
+   hand off as Blocked with the report.
+4. Check the merge queue before pushing to an existing PR. If there is no PR,
+   push and use the `pr` skill to open one. Include the problem in my words,
+   the proof and the cross-review verdict.
+5. Run `babysit-pr` until Merge-ready, Waiting on people or Blocked. Hand off
+   if Blocked.
+6. Repeat the proof if it failed or behavior changed since the last proof.
+   If the proof fails, skip to step 8.
+7. **Ready to ship**. Unless the lead already returned `READY` for this head
+   in this run, two reviewers assess the PR independently in parallel. Each
+   checks whether the change can merge and, where applicable, deploy, apart
+   from pending approvals. The lead weighs both reviews or accounts for a
+   failed second review. If the lead fails, hand off as Blocked. Otherwise
+   record the lead's `READY` or `NOT READY` verdict below the cross-review
+   line in the PR description, naming the lead model and the head and base
+   commits.
+8. Hand off when this run has a `READY` verdict for the current head and the
+   `babysit-pr` end state still holds. Otherwise check the merge queue, fix
+   blockers or gather missing evidence, push any commits and return to step 5.
+   Hand off as Blocked if the loop stalls.
+
+The [handoff](#build-or-fix) reports both verdicts when available. I decide
+whether to merge, enable auto-merge, queue the PR or deploy.
 
 It asks only when it can't prove the change, the goal is ambiguous in a way that
 changes the result, or the next step is a one-way door.
@@ -630,8 +636,8 @@ the week of Oct 26.
 
 - **Review a PR**: `$pr-review <PR url>` in a new thread; `re-review` in that
   same thread later.
-- **Small change**: Talk it through and iterate in T3 Code, then 'full stop';
-  the agent takes it to a merge-ready PR.
+- **Small change**: Talk it through and iterate in T3 Code, then say "full stop"
+  for a **Ready to ship** verdict or a blocker report.
 - **Bigger work**: Either one long thread with an ad hoc spec and Claude and
   Codex poking holes, or `/grill-with-docs`, then `/to-spec` (an unpublished
   spec under `~/tmp/specs/`, never Linear), then `/to-tickets` (publishes
@@ -649,17 +655,15 @@ the week of Oct 26.
 
 From gabrielrojasc/skills; thread counts are from the practice study.
 
-- **full-stop**: Triggered by 'full stop'. Unattended run from the current state
-  to a merge-ready PR, step by step above.
+- **full-stop**: Say "full stop" to start the [unattended workflow](#full-stop-step-by-step).
 - **pr-review** (113 threads): Triggered by `$pr-review <url>`. Reviewer
   subagent plus a fresh verifier, judgment calls only, one review per PR.
   Zerofox profile only.
 - **cross-review** (33 threads): Review and revise with the other provider as
   sole reviewer through T3 `delegate_task`. A finding about another path, a rare
   case or a small cost is a nitpick unless its harm is severe.
-- **babysit-pr** (25 threads): Watches a PR in rounds with a fresh subagent each
-  round: review feedback, CI it caused, rebases, one push per round. Never
-  merges.
+- **babysit-pr** (25 threads): Handles review feedback, failed checks and
+  rebases in rounds, with one push per round. Never merges.
 - **gh-review-comments** (19 threads): Addresses PR review feedback: fixes what
   holds up, replies to every thread, raises only judgment calls.
 - **review-revise** (24 threads): Adversarial loop where independent reviewers
@@ -915,9 +919,8 @@ and unslop's SKILL.md, plus the hidden-skills rule for `/name`.
   read-only, with no real work done in them. They mainly communicate with me;
   the work happens in T3 Code. The Linear writes decision applies this to
 Linear.
-- **Merging** (Decided): Let Claude and Codex in T3 Code handle it under
-  AGENTS.md; they come back to T3 Tots with questions if needed. AGENTS.md
-  doesn't name merging, and full stop stops at merge-ready.
+- **Merging** (Decided): After I approve, Claude or Codex can handle the merge
+  in T3 Code and return to T3 Tots with questions.
 - **Who owns email and calendar** (Decided): It depends on the work, but most
   will probably land on Spark. No description names it yet.
 - **Anything that still names Admin** (Done, 2026-11-03): No bot description
