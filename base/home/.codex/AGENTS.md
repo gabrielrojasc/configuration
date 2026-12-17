@@ -99,7 +99,7 @@ I'm Gabriel.
 
 - Follow the delegation a skill or I request. Otherwise, delegate a broad search when you only need the findings and evidence. Split independent work when doing it in parallel saves more time than briefing and checking a subagent takes. Run simple commands in parallel yourself.
 - Get an independent review when a mistake would be costly or hard to catch with a direct check. Delegate work that needs a tool or provider you lack. Handle the rest yourself, including conversation, dependent steps, small follow-up edits, and decisions that need my approval.
-- Use native subagents for your own provider and T3's `delegate_task` for another provider. When delegating to Codex through T3, set `runtimeMode: "auto"`. Use the provider's default model and effort unless these instructions, a skill, or I specify otherwise.
+- Use native subagents for your own provider and T3's `delegate_task` for another provider. When delegating to Codex through T3, set `runtimeMode: "auto"`. Use the provider's default model unless these instructions, a skill, or I specify otherwise. Choose `medium`, `high`, or `xhigh` effort based on the task.
 - Give each subagent a clear completion check. For claims you'll rely on, ask for a command that proves the claim or an exact quote. Verify the evidence yourself. For taste calls, my review is the check.
 - If a subagent fails, identify the cause before retrying. Supply missing tools, context, or evidence. If the reasoning failed, take the work back or request an independent review.
 
