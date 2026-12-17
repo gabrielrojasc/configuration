@@ -118,7 +118,6 @@ apps_dir=${DOTFILES_APPS_DIR:-/Applications}
 # writes them when missing.
 seed_only_keys=(
     home/.codex/config.toml
-    home/.t3/userdata/client-settings.json
     home/.gemini/antigravity-cli/settings.json
 )
 
@@ -480,6 +479,15 @@ function filter_codex_config() {
   '
 }
 
+function is_t3_settings() {
+    [[ "$1" == home/.t3/userdata/settings.json || "$1" == home/.t3/userdata/client-settings.json ]]
+}
+
+function t3_preferences() {
+    jq -esS --slurpfile base "base/$1" --arg mode "${3:+install}" \
+        --slurpfile prefs "${3:-/dev/null}" -f t3.jq "$2"
+}
+
 # read_machine <key> <out>: the machine's current version of a key, in the
 # form the repo stores. Fails when the machine doesn't have it.
 function read_machine() {
@@ -571,6 +579,10 @@ function read_machine() {
         home/*)
             path="$HOME/${key#home/}"
             [[ -f "$path" ]] || return 1
+            if is_t3_settings "$key"; then
+                t3_preferences "$key" "$path" >"$out" || die "Cannot read T3 settings in $path"
+                return 0
+            fi
             case "$key" in
                 home/.codex/config.toml) filter_codex_config <"$path" >"$out" ;;
                 # Credentials stay on the machine.
@@ -580,11 +592,6 @@ function read_machine() {
                     ;;
                 # Claude Code rewrites this file in its own key order.
                 home/.claude/settings.json) jq -S . "$path" >"$out" ;;
-                # T3 Code writes every UI setting on one line, plus onboarding
-                # and notification state.
-                home/.t3/userdata/client-settings.json)
-                    jq 'del(.onboardingCompletedAt, .dismissedProviderUpdateNotificationKeys)' "$path" >"$out"
-                    ;;
                 # Antigravity CLI keeps trusted workspaces and GCP sign-in state
                 # in its settings and rewrites keys in its own order.
                 home/.gemini/antigravity-cli/settings.json)
@@ -650,6 +657,11 @@ function save_snapshot() {
 function add_machine_secrets() {
     local key=$1 machine=$2 file=$3
     [[ -f "$machine" ]] || return 0
+    if is_t3_settings "$key"; then
+        t3_preferences "$key" "$machine" "$file" >"$file.tmp"
+        mv "$file.tmp" "$file"
+        return 0
+    fi
     case "$key" in
         home/.npmrc)
             grep -E "$npmrc_secret_re" "$machine" >>"$file" || true

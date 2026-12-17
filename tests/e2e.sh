@@ -208,18 +208,66 @@ check "credentials never reach the repo" bash -c "! grep -rqE 'SECRET[0-9]' '$re
 check "credentials never reach the snapshot" bash -c "! grep -rqE 'SECRET[0-9]' '$home/.local/state/dotfiles'"
 echo
 
-# T3 Code rewrites its client settings with app state.
-echo "== T3 Code client settings"
+for profile in personal zerofox; do
+    echo "== T3 Code preferences ($profile)"
+    fresh "$profile"
+    t3=".t3/userdata"
+    client="$home/$t3/client-settings.json"
+    settings="$home/$t3/settings.json"
+    snapshot="$home/.local/state/dotfiles/snapshot/home/$t3"
+    mkdir -p "$home/$t3"
+    echo '{"wordWrap":false,"onboardingCompletedAt":"local-only","dismissedProviderUpdateNotificationKeys":["local-only"],"voiceMicrophones":[{"deviceId":"local-only"}],"browserProfiles":["local-only"],"sidebarProjectGroupingOverrides":{"project":"local-only"},"unknown":"local-only"}' >"$client"
+    jq '.defaultModelSelection.options += [{id:"unknown",value:"local-only"}] |
+        .providerInstances = {codex:{usageAccess:"allowed",token:"local-only"}} |
+        .defaultRuntimeMode = "local-only" | .compactIdleThreads = false' "$repo/base/home/$t3/settings.json" >"$settings"
+    in_repo ./install.sh --only files >"$log_dir/$profile-t3-dry-run.txt"
+    check "dry run hides local T3 state" bash -c "! grep -q local-only '$log_dir/$profile-t3-dry-run.txt'"
+    in_repo ./install.sh --only files --apply >/dev/null
+    check "install updates T3 UI preferences and preserves device, project, browser and app state" jq -e '
+        .wordWrap and .voiceMicrophones[0].deviceId == "local-only" and .browserProfiles == ["local-only"] and
+        .sidebarProjectGroupingOverrides.project == "local-only" and .unknown == "local-only" and
+        .onboardingCompletedAt == "local-only" and .dismissedProviderUpdateNotificationKeys == ["local-only"]' "$client"
+    check "install updates T3 behavior and keeps provider access, runtime and unknown model options" jq -e '
+        .compactIdleThreads and .providerInstances == {codex:{usageAccess:"allowed",token:"local-only"}} and
+        .defaultRuntimeMode == "local-only" and .defaultModelSelection.options[-1].value == "local-only"' "$settings"
+    check "install snapshots only T3 preferences" bash -c "! grep -rEq 'local-only|providerInstances|voiceMicrophones|githubStarPromptDismissed' '$snapshot'"
+    cp "$client" "$settings" "$snapshot/"
+    jq '.wordWrap = false | .unknown = "local-only-updated"' "$snapshot/client-settings.json" >"$client"
+    jq '.defaultModelSelection = {instanceId:"codex",model:"test-model",options:[{id:"reasoningEffort",value:"high"},{id:"newOption",value:"local-only"}]} |
+        .textGenerationModelSelection.options = [{id:"local",value:"local-only"}] |
+        .favorites = [{provider:"codex",model:"test-model",unknown:"local-only"}]' "$snapshot/settings.json" >"$settings"
+    in_repo ./copy.sh --only files --no-sort >"$log_dir/$profile-t3-copy.txt"
+    check "copy accepts older full T3 snapshots without conflicts" test ! -e "$repo/.conflicts/home/$t3"
+    in_repo ./install.sh --show "$t3/settings.json" >"$log_dir/$profile-t3-models.json"
+    check "copy keeps only T3 favorites, model and effort from the selection" jq -e '
+        .favorites == [{provider:"codex",model:"test-model"}] and (.textGenerationModelSelection | has("options") | not) and
+        .defaultModelSelection == {instanceId:"codex",model:"test-model",options:[{id:"reasoningEffort",value:"high"}]}' "$log_dir/$profile-t3-models.json"
+    check "copy carries T3 client preferences" grep -rq '"wordWrap": false' "$repo/profiles/$profile/patches/home/$t3"
+    check "T3 local state stays out of the repo and updated snapshots" bash -c "! grep -rEq 'local-only|providerInstances|voiceMicrophones|onboardingCompletedAt|dismissedProviderUpdateNotificationKeys' '$repo/base/home/$t3' '$repo/profiles/$profile/patches/home/$t3' '$snapshot'"
+    jq '.compactIdleThreads = false' "$settings" >"$settings.tmp" && mv "$settings.tmp" "$settings"
+    in_repo ./install.sh --only files --apply >/dev/null
+    check "T3 keeps local fields on matching favorites and models" jq -e '
+        .favorites[0].unknown == "local-only" and .textGenerationModelSelection.options[0].value == "local-only"' "$settings"
+    in_repo ./install.sh --only files >"$log_dir/$profile-t3-repeat.txt"
+    check "T3 install after copy needs no changes" bash -c "! grep -q '\.t3/userdata/' '$log_dir/$profile-t3-repeat.txt'"
+    echo
+done
+
+printf '{"favorites":[{"provider":"test","model":{"token":"nested-secret"}}]}\n' >"$settings"
+check "copy rejects objects inside T3 model names" bash -c "! (cd '$repo' && HOME='$home' ./copy.sh --only files --no-sort) >'$log_dir/t3-invalid-copy.txt' 2>&1"
+check "a nested T3 secret reaches neither the repo nor the snapshot" bash -c "! grep -rFq nested-secret '$repo/base' '$repo/profiles' '$snapshot'"
+echo '[]' >"$settings"
+check "install rejects a non-object T3 file" bash -c "! (cd '$repo' && HOME='$home' ./install.sh --only files --apply) >'$log_dir/t3-invalid.txt' 2>&1"
+check "failed install leaves the invalid T3 file intact" grep -qxF '[]' "$settings"
 fresh personal
-t3_settings="$home/.t3/userdata/client-settings.json"
-mkdir -p "$(dirname "$t3_settings")"
-printf '{"wordWrap":false,"onboardingCompletedAt":"2026-01-01T00:00:00.000Z","dismissedProviderUpdateNotificationKeys":["e2e"]}\n' >"$t3_settings"
-in_repo ./install.sh --only files --apply >/dev/null
-check "install keeps existing T3 Code client settings" grep -q '"wordWrap":false' "$t3_settings"
-in_repo ./copy.sh --only files --no-sort >/dev/null
-check "copy carries T3 Code client settings" grep -rq '"wordWrap": false' "$repo/profiles/personal/patches/home/.t3"
-check "T3 Code app state never reaches the repo" bash -c "! grep -rqE 'onboardingCompletedAt|dismissedProviderUpdateNotificationKeys' '$repo/base' '$repo/profiles'"
-echo
+client="$home/$t3/client-settings.json"
+mkdir -p "$home/$t3"
+echo '{"unknown":"local-only"}' >"$client"
+for invalid in '' '{} {}'; do
+    echo "$invalid" >"$repo/base/home/$t3/client-settings.json"
+    check "install requires exactly one T3 preferences object ($invalid)" bash -c "! (cd '$repo' && HOME='$home' ./install.sh --only files --apply) >'$log_dir/t3-invalid-base.txt' 2>&1"
+    check "invalid T3 preferences leave machine state intact" grep -qxF '{"unknown":"local-only"}' "$client"
+done
 
 # Antigravity CLI rewrites its settings with trusted workspaces and GCP sign-in state.
 echo "== Antigravity CLI settings"

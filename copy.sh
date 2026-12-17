@@ -58,7 +58,12 @@ if [[ "$mode" == resolve ]]; then
     if grep -qE '^(<<<<<<<|>>>>>>>) ' "$fixed"; then
         die "${fixed#"$repo"/} still has conflict markers"
     fi
-    store "$key" "$fixed"
+    if is_t3_settings "$key"; then
+        t3_preferences "$key" "$fixed" >"$work/resolved"
+        store "$key" "$work/resolved"
+    else
+        store "$key" "$fixed"
+    fi
     # A copy conflict was between this machine and the repo; the fixed file now
     # covers both, so the machine's current version is the new common point.
     if [[ -f "$fixed.from-copy" ]]; then
@@ -110,6 +115,10 @@ function capture() {
     fi
     read_machine "$key" "$machine" || return 0
     render "$key" "$repo_version" || return 0
+    if is_t3_settings "$key"; then
+        t3_preferences "$key" "$snapshot" >"$work/previous"
+        snapshot="$work/previous"
+    fi
 
     # Local edits are machine minus snapshot; replay them onto the repo version.
     if [[ "$key" == apps.txt ]]; then

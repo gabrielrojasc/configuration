@@ -34,6 +34,18 @@ the steps it would run.
 `~/.codex/config.toml` is written only when it's missing, because Codex keeps
 machine state in it.
 
+For T3 Code, the keys in [the two base files](base/home/.t3/userdata/) define
+which preferences sync. `settings.json` holds model choices, favorites and
+thread behavior. `client-settings.json` holds interface preferences.
+[The T3 filter](t3.jq) selects the portable parts of nested settings.
+
+`./copy.sh` compares only those preferences, even with an older snapshot.
+`./install.sh --apply` merges them into existing files. Provider access,
+device IDs, browser profiles, project overrides and new T3 settings stay on
+each Mac. Switching model providers replaces the previous provider's model
+options. Run `./copy.sh` before installing if you want to keep local edits.
+Earlier installs left existing client settings alone.
+
 Install also uninstalls Homebrew packages (formulae, casks, taps, and VS Code
 extensions) that the Brewfile no longer lists. It compares against the Brewfile
 of the previous install: a package that was listed then and isn't now gets

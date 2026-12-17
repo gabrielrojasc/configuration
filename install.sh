@@ -75,11 +75,15 @@ function install_files() {
         path="$HOME/${key#home/}"
         rendered="$work/rendered"
         render "$key" "$rendered" </dev/null
+        if is_t3_settings "$key"; then
+            t3_preferences "$key" "$rendered" >"$work/checked"
+            cmp -s "$rendered" "$work/checked" || die "Unexpected or unsorted preferences in $key"
+        fi
 
         # Compare in the form the repo stores (sorted JSON, no auth lines, ...)
         # so formatting the tools apply on their own doesn't count as a change.
         has_machine=0
-        read_machine "$key" "$machine" </dev/null 2>/dev/null && has_machine=1
+        read_machine "$key" "$machine" </dev/null && has_machine=1
         if ((has_machine)) && [[ ! -L "$path" ]] && cmp -s "$rendered" "$machine"; then
             ((apply)) && save_snapshot "$key" "$rendered"
             continue
