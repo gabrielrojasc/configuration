@@ -1,7 +1,5 @@
 agents antigravity-cli claude-code codex
 anthropics/skills frontend-design
-cursor/plugins/pstack bro
-cursor/plugins/pstack ketchup
 cursor/plugins/pstack unslop
 emilkowalski/skills apple-design
 emilkowalski/skills emil-design-eng
@@ -51,5 +49,6 @@ mattpocock/skills writing-for-agents
 microsoft/playwright-cli playwright-cli
 openclaw/openclaw summarize
 pbakaus/impeccable/.agents impeccable
+t3dotgg/tstack catch-up
 trycua/cua cua-driver
 zarazhangrui/frontend-slides frontend-slides

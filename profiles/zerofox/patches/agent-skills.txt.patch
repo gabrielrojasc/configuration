@@ -1,16 +1,16 @@
 diff --git a/agent-skills.txt b/agent-skills.txt
-index 989b10e2516e2a18f60ef481f66a8ff02a614de1..5283b6fcef38dcf8e31fd0323ccbc8faa4d482ce 100644
+index 07e0e1d8d885478cba1ac659b1501b9e841ec2c0..2375d6248b7600839535cfcc9849f814bcfdaf79 100644
 --- a/agent-skills.txt
 +++ b/agent-skills.txt
-@@ -3,7 +3,6 @@ anthropics/skills frontend-design
- cursor/plugins/pstack bro
- cursor/plugins/pstack ketchup
+@@ -1,7 +1,6 @@
+ agents antigravity-cli claude-code codex
+ anthropics/skills frontend-design
  cursor/plugins/pstack unslop
 -emilkowalski/skills apple-design
  emilkowalski/skills emil-design-eng
  gabrielrojasc/skills babysit-pr
  gabrielrojasc/skills council
-@@ -12,8 +11,7 @@ gabrielrojasc/skills developer-documentation-style
+@@ -10,8 +9,7 @@ gabrielrojasc/skills developer-documentation-style
  gabrielrojasc/skills full-stop
  gabrielrojasc/skills gh-review-comments
  gabrielrojasc/skills git-workspace
@@ -20,11 +20,12 @@ index 989b10e2516e2a18f60ef481f66a8ff02a614de1..5283b6fcef38dcf8e31fd0323ccbc8fa
  gabrielrojasc/skills python-environments
  gabrielrojasc/skills review-revise
  gabrielrojasc/skills rewrite-it
-@@ -51,5 +49,9 @@ mattpocock/skills writing-for-agents
+@@ -49,6 +47,10 @@ mattpocock/skills writing-for-agents
  microsoft/playwright-cli playwright-cli
  openclaw/openclaw summarize
  pbakaus/impeccable/.agents impeccable
 +riskive/ai-tooling catalog-guided-db-access
+ t3dotgg/tstack catch-up
  trycua/cua cua-driver
 +unblocked/skills unblocked-context-research
 +unblocked/skills unblocked-tools-guide
