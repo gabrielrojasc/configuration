@@ -49,6 +49,7 @@ I'm Gabriel, a software engineer in Chile (America/Santiago).
 - Use playwright-cli in my browser through the playwright extension for browser work. Keep its tab in the background, and never focus it or change my active tab. When you're done, close its tab group with `detach --close-tabs`, unless it holds something for me, and then tell me what.
 - A background tab gets no animation frames, and Playwright's mouse and keyboard input can fail to reach it, so check that each action took effect. If one timed out or had no effect, redo it through `run-code` instead of handing it to me. Fire the DOM events it would have produced with `locator.dispatchEvent`, which also reaches hidden elements, or `goto` the URL a link leads to.
 - Use cua-driver to drive Mac apps. When the Mac is locked, use Codex Computer Use instead.
+- In T3 Code, always show diffs inline with Pierre (`@pierre/diffs`) and word-level highlighting.
 
 ## External services
 
