@@ -1,8 +1,8 @@
 diff --git a/home/.claude/settings.json b/home/.claude/settings.json
-index 8b8cff89a28b40ec1c97be8eb8e0ca797deecf24..39c82afdabbb54516b119658249cae6e6304092e 100644
+index daa51f484716deafbdc2d085c16ff0ae7a064a88..85c993179ad9ff1e346a6621bd8408edaf6d7ae3 100644
 --- a/home/.claude/settings.json
 +++ b/home/.claude/settings.json
-@@ -15,13 +15,13 @@
+@@ -15,12 +15,12 @@
    },
    "enforceAvailableModels": true,
    "env": {
@@ -11,10 +11,9 @@ index 8b8cff89a28b40ec1c97be8eb8e0ca797deecf24..39c82afdabbb54516b119658249cae6e
      "CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK": "1",
 -    "CLAUDE_CODE_ENABLE_CFC": "1",
      "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
-     "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
 -    "DISABLE_ERROR_REPORTING": "1",
 -    "DISABLE_TELEMETRY": "1"
++    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
 +    "DISABLE_ERROR_REPORTING": "1"
    },
    "extraKnownMarketplaces": {
