@@ -1,14 +1,8 @@
 diff --git a/Brewfile b/Brewfile
-index d43e7ef1b2c831366945b417a02a1c8b217951e9..2be0f63aff2923a14007127f78207aa7ef5027f4 100644
+index d43e7ef1b2c831366945b417a02a1c8b217951e9..2739d381fd2e9e95e59687998d3c6db3ad12400a 100644
 --- a/Brewfile
 +++ b/Brewfile
-@@ -7,16 +7,22 @@ brew "bash"
- brew "bat"
- # Resource monitor. C++ version and continuation of bashtop and bpytop
- brew "btop"
-+# CLI tool for Cloudflare Workers
-+brew "cloudflare-wrangler"
- # Color-highlighted diff(1) output
+@@ -11,12 +11,16 @@ brew "btop"
  brew "colordiff"
  # File comparison utilities
  brew "diffutils"
@@ -25,7 +19,7 @@ index d43e7ef1b2c831366945b417a02a1c8b217951e9..2be0f63aff2923a14007127f78207aa7
  # GitHub command-line tool
  brew "gh"
  # Distributed revision control system
-@@ -35,6 +41,12 @@ brew "grep"
+@@ -35,6 +39,12 @@ brew "grep"
  brew "jq"
  # Kubernetes command-line interface
  brew "kubernetes-cli"
@@ -38,7 +32,7 @@ index d43e7ef1b2c831366945b417a02a1c8b217951e9..2be0f63aff2923a14007127f78207aa7
  # Incremental parsing library
  brew "tree-sitter"
  # Ambitious Vim-fork focused on extensibility and agility
-@@ -45,6 +57,8 @@ brew "pam-reattach"
+@@ -45,6 +55,8 @@ brew "pam-reattach"
  brew "playwright-cli"
  # Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML
  brew "prettier"
@@ -47,7 +41,7 @@ index d43e7ef1b2c831366945b417a02a1c8b217951e9..2be0f63aff2923a14007127f78207aa7
  # Interpreted, interactive, object-oriented programming language
  brew "python@3.12"
  # Search tool like grep and The Silver Searcher
-@@ -59,6 +73,8 @@ brew "speedtest-cli"
+@@ -59,6 +71,8 @@ brew "speedtest-cli"
  brew "stylua"
  # Multi-modal AI tool to extract and summarize content
  brew "summarize"
@@ -56,7 +50,7 @@ index d43e7ef1b2c831366945b417a02a1c8b217951e9..2be0f63aff2923a14007127f78207aa7
  # Very fast implementation of tldr in Rust
  brew "tealdeer"
  # Text interface for Git repositories
-@@ -69,6 +85,8 @@ brew "tmux"
+@@ -69,6 +83,8 @@ brew "tmux"
  brew "tree"
  # Parser generator tool
  brew "tree-sitter-cli"
@@ -65,12 +59,14 @@ index d43e7ef1b2c831366945b417a02a1c8b217951e9..2be0f63aff2923a14007127f78207aa7
  # Extremely fast Python package installer and resolver, written in Rust
  brew "uv"
  # Vi 'workalike' with many additional features
-@@ -77,6 +95,8 @@ brew "vim"
+@@ -77,6 +93,10 @@ brew "vim"
  brew "watch"
  # Internet file retriever
  brew "wget"
 +# Port of OpenAI's Whisper model in C/C++
 +brew "whisper.cpp"
++# CLI tool for Cloudflare Workers
++brew "wrangler"
  # Additional completion definitions for zsh
  brew "zsh-completions"
  # Fast CLI for Apple Reminders
