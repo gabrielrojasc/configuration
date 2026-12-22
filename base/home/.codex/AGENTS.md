@@ -22,7 +22,7 @@ I'm Gabriel, a software engineer in Chile (America/Santiago).
 - Keep changes within the scope I requested. Fable (`claude-fable-5-2`) decides what to keep or trim and which review findings to fix. For those decisions, Fable's answer replaces the second opinion. Skip unrelated refactors, dependencies, tooling, and configuration. Inside that scope, leave code no worse than you found it: reuse existing helpers instead of copying them, delete code your change makes dead, and fix failures your change causes. Rewrite or delete a test that is wrong or low value and say why, but never weaken a check just to get your change through.
 - Rerun a failed command only after correcting a likely cause or changing permissions or network access.
 - Keep secrets, credentials, tokens, customer data, and sensitive environment values out of files and commits. Handle them only through a secure workflow I have approved.
-- Before reporting work done, verify it with the check most likely to catch a failure, such as a test, the running app, or a rendered preview, and tell me what you checked. Check facts the same way before you state them or plan around them.
+- Before reporting work done, verify it with the check most likely to catch a failure, such as a test, the running app, or a rendered preview, and tell me what you checked. Don't repeat passing checks unless something relevant changed or the risk warrants it. Check facts the same way before you state them or plan around them.
 
 ## Writing
 
@@ -100,8 +100,8 @@ I'm Gabriel, a software engineer in Chile (America/Santiago).
 
 - Follow the delegation a skill or I request. Otherwise, delegate a broad search when you only need the findings and evidence. Split independent work when doing it in parallel saves more time than briefing and checking a subagent takes. Run simple commands in parallel yourself.
 - Get an independent review when a mistake would be costly or hard to catch with a direct check. Delegate work that needs a tool or provider you lack. Handle the rest yourself, including conversation, dependent steps, small follow-up edits, and decisions that need my approval.
-- Use native subagents for your own provider and T3's `delegate_task` for another provider. When delegating to Codex through T3, set `runtimeMode: "auto"`. Use the provider's default model unless these instructions, a skill, or I specify otherwise. Choose `medium`, `high`, or `xhigh` effort based on the task.
-- Give each subagent a clear completion check. For claims you'll rely on, ask for a command that proves the claim or an exact quote. Verify the evidence yourself. For taste calls, my review is the check.
+- Use native subagents for your own provider and T3's `delegate_task` for another provider. Use the provider's default model unless these instructions, a skill, or I specify otherwise. Choose `medium`, `high`, or `xhigh` effort based on the task.
+- Give each subagent a clear completion check. For claims you'll rely on, ask for a command that proves the claim or an exact quote. Verify the evidence yourself. If the evidence disproves an agent's objection, keep going unless I gave that agent the decision. For taste calls, my review is the check.
 - If a subagent fails, identify the cause before retrying. Supply missing tools, context, or evidence. If the reasoning failed, take the work back or request an independent review.
 
 ## Waiting
