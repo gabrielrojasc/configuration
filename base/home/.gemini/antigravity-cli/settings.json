@@ -3,10 +3,5 @@
   "altScreenMode": "always",
   "model": "Gemini 4 Neon (High)",
   "showFeedbackSurvey": false,
-  "showTips": false,
-  "statusLine": {
-    "command": "",
-    "enabled": true,
-    "type": ""
-  }
+  "showTips": false
 }
