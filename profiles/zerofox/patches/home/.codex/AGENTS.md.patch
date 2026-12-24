@@ -1,5 +1,5 @@
 diff --git a/home/.codex/AGENTS.md b/home/.codex/AGENTS.md
-index 98035c4725cfb31de84c92cfb8c0eaa20c9c9329..a2b7c8960548ed7de16e49d817760479a4e908ca 100644
+index bfc26d5fadbaa65c279e39d8ef9cb82130053864..df6b725b0e079cfe819b6361b0066427656ecae2 100644
 --- a/home/.codex/AGENTS.md
 +++ b/home/.codex/AGENTS.md
 @@ -2,6 +2,8 @@
@@ -11,7 +11,7 @@ index 98035c4725cfb31de84c92cfb8c0eaa20c9c9329..a2b7c8960548ed7de16e49d817760479
  ## Doors
  
  - A two-way door is a step you can walk back cheaply without losing anyone's work: code edits, your branches and worktrees, commits, pushes to your own branches, PRs, `COMMENT` reviews on PRs I asked you to review, temporary files, tool-managed caches, `~/tmp/specs/`, and local services you started. Walk through without stopping to report, and tell me after.
-@@ -54,7 +56,9 @@ I'm Gabriel, a software engineer in Chile (America/Santiago).
+@@ -56,7 +58,9 @@ I'm Gabriel, a software engineer in Chile (America/Santiago).
  ## External services
  
  - Assume service tools are authenticated. If a sandboxed read hits an auth error, retry it once outside the sandbox. If that fails too, run the service's auth status command outside the sandbox and report both results. Ask me to authenticate only if the status check fails.
@@ -22,7 +22,7 @@ index 98035c4725cfb31de84c92cfb8c0eaa20c9c9329..a2b7c8960548ed7de16e49d817760479
  
  ## Personal knowledge
  
-@@ -90,6 +94,7 @@ I'm Gabriel, a software engineer in Chile (America/Santiago).
+@@ -92,6 +96,7 @@ I'm Gabriel, a software engineer in Chile (America/Santiago).
  ## Tracker and implementation workspace
  
  - Linear is my issue tracker. Keep its active state out of planning files; stable technical knowledge goes in repository documentation and ADRs.
