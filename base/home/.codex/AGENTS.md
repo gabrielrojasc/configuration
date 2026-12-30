@@ -50,7 +50,8 @@ I'm Gabriel, a software engineer in Chile (America/Santiago).
 - Make searches and service queries narrow, with specific terms, filters, and limits, so results hold only what the task needs.
 - Treat "not found" or "empty" as evidence only from a command that would have shown its errors and covered the full scope. A search behind `2>/dev/null`, a sandbox, or a result limit proves nothing missing.
 - Use playwright-cli in my browser through the playwright extension for browser work. Keep its tab in the background, and never focus it or change my active tab. When you're done, close its tab group with `detach --close-tabs`, unless it holds something for me, and then tell me what.
-- A background tab gets no animation frames, and Playwright's mouse and keyboard input can fail to reach it, so check whether each action took effect, even after a timeout. Retry through `run-code` only if you confirm it had no effect. Fire the DOM events it would have produced with `locator.dispatchEvent`, which also reaches hidden elements, or `goto` the URL a link leads to.
+- Check whether each Playwright action took effect, even after a timeout. Retry through `run-code` only if you confirm it had no effect. Fire the DOM events it would have produced with `locator.dispatchEvent`, which also reaches hidden elements, or `goto` the link's URL.
+- Upload files by contents through `run-code` with `locator.setInputFiles({ name, mimeType, buffer: Buffer.from('<base64>', 'base64') })`. Uploads by path can leave the file chooser open and block `run-code`.
 - Use cua-driver to drive Mac apps. When the Mac is locked, use Codex Computer Use instead.
 - In T3 Code, show inline `@pierre/diffs` (unified, wrapped, no file header) with default styling except 30% opacity for grouped word highlights.
 
