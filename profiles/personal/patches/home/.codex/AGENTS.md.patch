@@ -1,8 +1,8 @@
 diff --git a/home/.codex/AGENTS.md b/home/.codex/AGENTS.md
-index 66a4978c8ee623f7d94a81a7f0c74ed0e0096af1..22ac6095e74c128681784c4e3f9ee93c63868634 100644
+index 1538425d41131dbe5ebf1a3d1e07ab1e1ed07105..f57e737add551ac820299933ce16c00736d9b650 100644
 --- a/home/.codex/AGENTS.md
 +++ b/home/.codex/AGENTS.md
-@@ -59,6 +59,7 @@ I'm Gabriel, a software engineer in Chile (America/Santiago).
+@@ -61,6 +61,7 @@ I'm Gabriel, a software engineer in Chile (America/Santiago).
  
  - Assume service tools are authenticated. If a sandboxed read hits an auth error, retry it once outside the sandbox. If that fails too, run the service's auth status command outside the sandbox and report both results. Ask me to authenticate only if the status check fails.
  - Use `gh` for GitHub, and the matching connector for Slack and the Google suite.
